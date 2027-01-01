@@ -417,10 +417,11 @@
 }
 
 @media (max-width: 560px) {
-  .header-top { padding: .45rem .65rem; gap: .55rem; }
+  .header-top { padding: .45rem .65rem; gap: .4rem; flex-wrap: nowrap; }
   .logo-img { width: 93px; height: 62px; }
-  .search-bar { width: 145px; height: 40px; }
-  .search-btn, .cart-link, .account-link { width: 40px; height: 40px; }
+  .header-actions { gap: .35rem; min-width: 0; }
+  .search-bar { width: auto; flex: 1; min-width: 88px; max-width: 135px; height: 36px; }
+  .search-btn, .cart-link, .account-link, .theme-toggle-btn { width: 36px; height: 36px; }
   .mega-grid { grid-template-columns: 1fr; }
   .mega-top-links { flex-direction: column; }
   .whatsapp-float { width: 48px; height: 48px; right: 14px; bottom: 14px; }

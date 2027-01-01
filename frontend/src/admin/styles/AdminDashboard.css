@@ -581,3 +581,14 @@
   color: #EEF1FA !important;
   border-color: #2A355C !important;
 }
+
+@media (max-width: 720px) {
+  .admin-sidebar-brand { padding: 14px 6px; }
+  .admin-sidebar-brand .brand-hanger-track { width: 44px; height: 26px; }
+  .admin-sidebar-brand .brand-wordmark,
+  .admin-sidebar-brand .brand-divider,
+  .admin-sidebar-brand .brand-subtitle,
+  .admin-sidebar-brand > span:not(.brand-logo) { display: none; }
+  .admin-topbar h1 { font-size: 1.05rem; }
+  .admin-theme-btn { padding: 5px 9px; font-size: 0.7rem; }
+}

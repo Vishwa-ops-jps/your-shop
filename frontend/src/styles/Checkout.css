@@ -206,3 +206,10 @@
   flex-shrink: 0;
 }
 .amz-payment-sub { font-size: 0.8rem; color: var(--light-text); margin: 0; }
+
+@media (max-width: 600px) {
+  .amz-payment-row { padding: 12px 14px; gap: 10px; }
+  .amz-bank-select { max-width: none; width: 100%; }
+  .upi-app-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .upi-app-buttons .btn { width: 100%; padding: 10px 8px; font-size: 0.8rem; text-align: center; }
+}
