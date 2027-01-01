@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
 import customerAuthService from '../services/customerAuthService';
 import ChatBot from './ChatBot';
+import BrandLogo from './BrandLogo';
 import '../styles/Header.css';
 
 const menu = {
@@ -98,7 +99,7 @@ const Header = () => {
     <header className="header">
       <div className="header-top">
         <Link to="/" className="logo" aria-label="Your Store Home" onClick={closeMenus}>
-          <img src="/logo.svg" alt="Your Store" className="logo-img" />
+          <BrandLogo variant="header" />
         </Link>
 
         <nav className={`nav-menu ${mobileMenuOpen ? 'active' : ''}`}>

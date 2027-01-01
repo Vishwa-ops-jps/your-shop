@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 import '../styles/Footer.css';
 
 const Footer = () => {
@@ -7,7 +8,7 @@ const Footer = () => {
     <footer className="footer" id="contact-us">
       <div className="footer-container">
         <div className="footer-section">
-          <Link to="/" className="footer-brand" aria-label="Your Store home"><img src="/logo.svg" alt="Your Store" className="footer-logo" /></Link>
+          <Link to="/" className="footer-brand" aria-label="Your Store home"><BrandLogo variant="footer" /></Link>
           <p>Clothing that celebrates your elegance.</p>
         </div>
 

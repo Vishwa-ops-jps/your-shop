@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { NavLink, Navigate, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import authService from '../../services/authService';
 import { useTheme } from '../../context/ThemeContext';
+import BrandLogo from '../../components/BrandLogo';
 import '../styles/AdminDashboard.css';
 
 const MENU = [
@@ -61,7 +62,7 @@ const AdminLayout = () => {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <div className="admin-sidebar-brand">
-          <img src="/logo.svg" alt="Your Store" />
+          <BrandLogo variant="admin" />
           <span>ADMIN PANEL</span>
         </div>
         <nav>

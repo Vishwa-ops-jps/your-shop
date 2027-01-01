@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import authService from '../../services/authService';
+import BrandLogo from '../../components/BrandLogo';
 import '../styles/AdminLogin.css';
 
 const AdminLogin = () => {
@@ -35,7 +36,7 @@ const AdminLogin = () => {
     <div className="admin-login-page">
       <div className="admin-login-brand-panel">
         <div className="brand-glow" />
-        <img src="/logo.svg" alt="Your Store" />
+        <BrandLogo variant="admin" />
         <p>Clothing Administration</p>
         <h1>Manage your store with elegance.</h1>
         <span>Products · Orders · Payments · Customers · Reports</span>

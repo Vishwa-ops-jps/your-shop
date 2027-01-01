@@ -1,0 +1,161 @@
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--text-color, #1F2A56);
+  user-select: none;
+  line-height: 1;
+}
+
+.brand-hanger-track {
+  position: relative;
+  width: 144px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.brand-hanger-svg {
+  width: 44px;
+  height: 24px;
+  color: var(--text-color, #1F2A56);
+  animation: hangerSwallowSweep 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: center bottom;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display, 'Syne', Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--text-color, #1F2A56);
+  margin-top: 2px;
+  height: 20px;
+}
+
+.brand-space {
+  width: 6px;
+}
+
+.brand-char {
+  display: inline-block;
+  animation: charSwallowed 4.8s ease-in-out infinite;
+  animation-delay: var(--char-delay);
+}
+
+.brand-divider {
+  width: 84px;
+  height: 1px;
+  background: var(--border-color, #D9DBE3);
+  margin: 4px 0 3px;
+  position: relative;
+}
+
+.brand-divider-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #A8324A;
+  transform: translate(-50%, -50%);
+}
+
+.brand-subtitle {
+  font-family: var(--font-body, 'Karla', sans-serif);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+  color: var(--light-text, #5A6180);
+}
+
+.brand-logo--footer .brand-wordmark {
+  font-size: 1.25rem;
+}
+.brand-logo--footer .brand-hanger-track {
+  width: 165px;
+  height: 32px;
+}
+.brand-logo--footer .brand-hanger-svg {
+  width: 52px;
+  height: 28px;
+}
+.brand-logo--footer .brand-subtitle {
+  font-size: 0.54rem;
+}
+
+.brand-logo--admin .brand-wordmark {
+  font-size: 1rem;
+}
+
+/* Hanger sweeps left-to-right dipping to "swallow" each letter, then glides back */
+@keyframes hangerSwallowSweep {
+  0%, 6% {
+    transform: translateX(-56px) translateY(0) scale(1);
+  }
+  14% {
+    transform: translateX(-40px) translateY(10px) rotate(-6deg) scale(1.06, 0.92);
+  }
+  24% {
+    transform: translateX(-16px) translateY(10px) rotate(5deg) scale(1.06, 0.92);
+  }
+  34% {
+    transform: translateX(10px) translateY(10px) rotate(-5deg) scale(1.06, 0.92);
+  }
+  44% {
+    transform: translateX(36px) translateY(10px) rotate(6deg) scale(1.06, 0.92);
+  }
+  54% {
+    transform: translateX(58px) translateY(8px) rotate(-4deg) scale(1.04, 0.94);
+  }
+  66% {
+    transform: translateX(0) translateY(-2px) rotate(0deg) scale(1);
+  }
+  84% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  94%, 100% {
+    transform: translateX(-56px) translateY(0) scale(1);
+  }
+}
+
+/* Each letter gets pulled up & swallowed as the hanger passes, then reappears */
+@keyframes charSwallowed {
+  0%, 8% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  14% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.35);
+  }
+  48% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.35);
+  }
+  60%, 100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-hanger-track { width: 112px; }
+  .brand-wordmark { font-size: 0.9rem; letter-spacing: 1.6px; }
+  .brand-subtitle { font-size: 0.42rem; letter-spacing: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-hanger-svg,
+  .brand-char {
+    animation: none;
+  }
+}
