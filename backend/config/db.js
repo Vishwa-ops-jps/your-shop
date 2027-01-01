@@ -1,8 +1,13 @@
+const dns = require('dns');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
 async function initializeDatabase() {
-  await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/clothing_store');
+  const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/clothing_store';
+  if (uri.startsWith('mongodb+srv://')) {
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
+  }
+  await mongoose.connect(uri);
   const db = mongoose.connection.db;
   for (const [name, key] of [['admins', 'email'], ['coupons', 'code'], ['orders', 'orderNumber'], ['categories', 'slug']]) {
     await db.collection(name).createIndex({ [key]: 1 }, { unique: true });
