@@ -213,3 +213,9 @@
   .upi-app-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .upi-app-buttons .btn { width: 100%; padding: 10px 8px; font-size: 0.8rem; text-align: center; }
 }
+
+@media (max-width: 768px) {
+  .checkout-container { grid-template-columns: 1fr !important; gap: 1.25rem !important; }
+  .form-row { grid-template-columns: 1fr !important; }
+  .checkout-header h1 { font-size: 1.6rem; }
+}

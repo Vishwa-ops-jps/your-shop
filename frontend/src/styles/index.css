@@ -529,3 +529,8 @@ h3 {
 [data-theme="dark"] .empty-checkout p {
   color: #B8C2E0 !important;
 }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
