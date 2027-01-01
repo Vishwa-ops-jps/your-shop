@@ -472,3 +472,65 @@
 @media (max-width: 900px) {
   .retail-mid-grid, .retail-bottom-grid { grid-template-columns: 1fr; }
 }
+
+/* --- Admin Light & Dark Mode --- */
+.admin-theme-btn {
+  border: 1px solid var(--a-border);
+  background: var(--a-bg);
+  color: var(--a-text);
+  border-radius: var(--a-radius-control);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.admin-theme-btn:hover {
+  background: var(--a-accent-soft);
+  border-color: var(--a-accent);
+}
+
+[data-theme="dark"] {
+  --a-bg: #0F1424;
+  --a-sidebar-1: #141A2E;
+  --a-sidebar-2: #141A2E;
+  --a-sidebar-text: #A5AECB;
+  --a-accent-soft: #222B4A;
+  --a-gold: #EEF1FA;
+  --a-gold-dark: #EEF1FA;
+  --a-card: #171E36;
+  --a-border: #2A355C;
+  --a-text: #EEF1FA;
+  --a-text-soft: #A5AECB;
+}
+
+[data-theme="dark"] .admin-shell {
+  background: linear-gradient(135deg, #0F1424 0%, #141A2E 100%);
+}
+
+[data-theme="dark"] .admin-sidebar,
+[data-theme="dark"] .admin-topbar {
+  background: #141A2E;
+  border-color: #2A355C;
+}
+
+[data-theme="dark"] .admin-sidebar-brand img {
+  background: #FFFFFF;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+[data-theme="dark"] .admin-login-page {
+  background: linear-gradient(135deg, #0F1424 0%, #171E36 100%);
+  color: #EEF1FA;
+}
+
+[data-theme="dark"] .admin-login-card {
+  background: #171E36;
+  border-color: #2A355C;
+}
+
+[data-theme="dark"] .admin-login-heading h2,
+[data-theme="dark"] .admin-login-card label {
+  color: #EEF1FA;
+}

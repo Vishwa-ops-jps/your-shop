@@ -282,3 +282,85 @@ h3 {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--secondary-color-dark);
 }
+
+/* --- Light & Dark Mode Theme Support --- */
+.theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-smooth);
+}
+.theme-toggle-btn svg { width: 18px; height: 18px; }
+.theme-toggle-btn:hover {
+  background: var(--primary-color);
+  border-color: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] {
+  --color-bg-60: #0F1424;
+  --color-surface-60: #171E36;
+  --primary-color: #1E2744;
+  --primary-gradient: linear-gradient(135deg, #171E36 0%, #0F1424 100%);
+  --accent-color: #1E2744;
+  --surface-color: #171E36;
+  --text-color: #EEF1FA;
+  --light-text: #A5AECB;
+  --border-color: #2A355C;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --shadow-gold: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] body {
+  background-color: #0F1424;
+  color: #EEF1FA;
+}
+
+[data-theme="dark"] .header,
+[data-theme="dark"] .products-dropdown-menu,
+[data-theme="dark"] .account-dropdown-menu,
+[data-theme="dark"] .footer,
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .summary-card,
+[data-theme="dark"] .form-section,
+[data-theme="dark"] .amz-payment-box,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .faq-item,
+[data-theme="dark"] .cart-item,
+[data-theme="dark"] .empty-cart,
+[data-theme="dark"] .empty-checkout,
+[data-theme="dark"] .customer-auth-card,
+[data-theme="dark"] .chatbot-window {
+  background: #171E36 !important;
+  color: #EEF1FA;
+  border-color: #2A355C !important;
+}
+
+[data-theme="dark"] .amz-payment-row.selected {
+  background: #222B4A;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .card-badge {
+  background: #0F1424 !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}
+
+[data-theme="dark"] .logo-img,
+[data-theme="dark"] .footer-logo {
+  background: #FFFFFF;
+  padding: 4px 8px;
+  border-radius: 6px;
+}

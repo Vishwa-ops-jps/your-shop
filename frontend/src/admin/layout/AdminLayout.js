@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { NavLink, Navigate, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import authService from '../../services/authService';
+import { useTheme } from '../../context/ThemeContext';
 import '../styles/AdminDashboard.css';
 
 const MENU = [
@@ -38,6 +39,7 @@ const TITLES = {
 const AdminLayout = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { isDark, toggleTheme } = useTheme();
   const admin = authService.getAdmin();
   const title = TITLES[location.pathname] || 'Admin';
 
@@ -79,6 +81,15 @@ const AdminLayout = () => {
             <h1>{title}</h1>
           </div>
           <div className="admin-profile">
+            <button
+              type="button"
+              className="admin-theme-btn"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {isDark ? '☀️ Light' : '🌙 Dark'}
+            </button>
             <span className="admin-date-chip">📅 {today}</span>
             <div className="avatar">{initial}</div>
             <div><strong>{admin?.name || 'Admin'}</strong><small>Administrator</small></div>
