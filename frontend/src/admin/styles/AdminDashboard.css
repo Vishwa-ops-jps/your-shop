@@ -589,6 +589,9 @@
   .admin-sidebar-brand .brand-divider,
   .admin-sidebar-brand .brand-subtitle,
   .admin-sidebar-brand > span:not(.brand-logo) { display: none; }
+  .admin-sidebar nav { scrollbar-width: none; }
+  .admin-sidebar nav::-webkit-scrollbar { display: none; }
+  .admin-logout { font-size: 0.68rem; text-align: center; padding: 10px 4px; }
   .admin-topbar h1 { font-size: 1.05rem; }
   .admin-theme-btn { padding: 5px 9px; font-size: 0.7rem; }
 }
