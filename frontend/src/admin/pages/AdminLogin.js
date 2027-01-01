@@ -44,7 +44,7 @@ const AdminLogin = () => {
 
       <div className="admin-login-card">
         <div className="admin-login-heading">
-          <span className="eyebrow">YOUR STORE</span>
+          <div style={{ marginBottom: '12px' }}><BrandLogo variant="admin" /></div>
           <h2>Welcome back</h2>
           <p>Sign in to access your admin dashboard.</p>
         </div>
