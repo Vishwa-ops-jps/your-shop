@@ -48,7 +48,7 @@
 .admin-sidebar{width:240px;background:#FFFFFF;border-right:1px solid var(--a-border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:5;box-shadow:2px 0 12px rgba(31,42,86,.06)}
 .admin-sidebar-brand{padding:20px 18px 16px;border-bottom:1px solid var(--a-border);text-align:center}
 .admin-sidebar-brand img{width:132px;height:80px;object-fit:contain}
-.admin-sidebar-brand span{display:block;font-size:9px;letter-spacing:2.5px;color:var(--a-accent);margin-top:4px;font-weight:700}
+.admin-sidebar-brand > span:not(.brand-logo){display:block;font-size:9px;letter-spacing:2.5px;color:var(--a-accent);margin-top:6px;font-weight:700}
 .admin-sidebar nav{padding:16px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;flex:1}
 .admin-sidebar nav a,.admin-sidebar nav button{border:0;background:transparent;text-align:left;padding:11px 14px;border-radius:4px;color:var(--a-sidebar-text);cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;letter-spacing:.3px;font-family:var(--a-font-body);transition:background .25s ease,color .25s ease,box-shadow .25s ease}
 .admin-sidebar nav a span,.admin-sidebar nav button span{width:17px;text-align:center;opacity:.9}
