@@ -1,0 +1,22 @@
+/* Admin login — matches CustomerAuth.css & Customer Portal design */
+.admin-login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 20px;background:linear-gradient(135deg,#F1F3FA 0%,#FFFFFF 100%);color:#1F2A56;font-family:'Karla','Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+.admin-login-brand-panel{display:none}
+.admin-login-card{width:min(440px,100%);margin:auto;background:#FFFFFF;padding:44px 40px;border-radius:14px;box-shadow:0 14px 32px rgba(31,42,86,.16);border:1px solid #D9DBE3}
+.eyebrow,.admin-login-heading span{font-size:.7rem;letter-spacing:2px;color:#86263A;font-weight:700;text-transform:uppercase}
+.admin-login-heading h2{font-family:'Syne',Georgia,'Times New Roman',serif;font-weight:600;font-size:2.1rem;margin:10px 0 8px;color:#1F2A56}
+.admin-login-heading p{color:#5A6180;margin-bottom:28px;font-size:.92rem}
+.admin-login-card label{display:block;font-size:.8rem;font-weight:700;margin:16px 0 8px;color:#1F2A56}
+.admin-login-card input{width:100%;box-sizing:border-box;border:1px solid #D9DBE3;border-radius:4px;padding:13px 14px;font:inherit;color:#1F2A56;outline:none;transition:border-color .3s ease}
+.admin-login-card input:focus{border-color:#A8324A;box-shadow:0 0 0 3px rgba(168,50,74,.14)}
+.password-field{position:relative}
+.password-field input{padding-right:65px}
+.password-field button{position:absolute;right:10px;top:11px;border:0;background:none;color:#86263A;font-size:.75rem;font-weight:700;cursor:pointer}
+.admin-login-btn{position:relative;overflow:hidden;width:100%;margin-top:22px;border:0;border-radius:4px;padding:14px;background:linear-gradient(135deg,#A8324A 0%,#86263A 100%);color:#fff;font-weight:600;letter-spacing:.4px;cursor:pointer;box-shadow:0 6px 16px rgba(168,50,74,.25);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
+.admin-login-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(168,50,74,.32)}
+.admin-login-btn:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+.login-error{background:#FCE9EA;color:#C4364A;padding:11px 13px;border-radius:4px;font-size:.82rem;margin-top:15px}
+.back-store-btn{width:100%;margin-top:18px;border:0;background:none;color:#5A6180;cursor:pointer;font-size:.88rem}
+.back-store-btn:hover{color:#A8324A}
+@media(max-width:520px){
+  .admin-login-card{padding:32px 24px}
+}

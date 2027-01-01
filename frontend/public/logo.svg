@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" fill="none">
+  <!-- Minimalist clothing hanger & diamond crest -->
+  <g transform="translate(140, 32)">
+    <!-- Hanger hook -->
+    <path d="M0 -18 C0 -23, 7 -24, 7 -19 C7 -15, 0 -13, 0 -9" stroke="#A8324A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <!-- Hanger shoulders -->
+    <path d="M0 -9 L-34 8 C-37 9.5, -36 13, -32 13 L32 13 C36 13, 37 9.5, 34 8 Z" stroke="#1F2A56" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+    <!-- Accent diamond stitch -->
+    <polygon points="0,-2 4,2 0,6 -4,2" fill="#A8324A"/>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="140" y="76" text-anchor="middle" font-family="'Syne', 'Segoe UI', Georgia, serif" font-size="24" font-weight="700" letter-spacing="3.5" fill="#1F2A56">YOUR STORE</text>
+
+  <!-- Accent divider -->
+  <line x1="88" y1="87" x2="192" y2="87" stroke="#D9DBE3" stroke-width="1.2"/>
+  <circle cx="140" cy="87" r="2.2" fill="#A8324A"/>
+
+  <!-- Subtitle -->
+  <text x="140" y="103" text-anchor="middle" font-family="'Karla', 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" letter-spacing="4" fill="#5A6180">MENS &amp; KIDS APPAREL</text>
+</svg>
