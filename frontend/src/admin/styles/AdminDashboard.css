@@ -557,3 +557,27 @@
   background: #222B4A !important;
   color: #B8C2E0 !important;
 }
+
+[data-theme="dark"] .admin-coming-soon,
+[data-theme="dark"] .settings-form,
+[data-theme="dark"] .modal-heading,
+[data-theme="dark"] .color-chip,
+[data-theme="dark"] .detail-list li,
+[data-theme="dark"] .admin-table tbody tr {
+  background: #171E36 !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}
+
+[data-theme="dark"] .admin-table tbody tr:hover {
+  background: #222B4A !important;
+}
+
+[data-theme="dark"] .product-form input,
+[data-theme="dark"] .product-form textarea,
+[data-theme="dark"] .product-form select,
+[data-theme="dark"] .settings-form input {
+  background: #0F1424 !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}

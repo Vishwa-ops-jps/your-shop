@@ -437,3 +437,95 @@ h3 {
   padding: 4px 8px;
   border-radius: 6px;
 }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .main-content,
+[data-theme="dark"] .home-page,
+[data-theme="dark"] .shop-page,
+[data-theme="dark"] .cart-page,
+[data-theme="dark"] .checkout-page,
+[data-theme="dark"] .product-details-page,
+[data-theme="dark"] .search-page,
+[data-theme="dark"] .customer-auth-page,
+[data-theme="dark"] .customer-account-page,
+[data-theme="dark"] .order-success-page,
+[data-theme="dark"] .collection-highlights,
+[data-theme="dark"] .shop-by-category,
+[data-theme="dark"] .featured-products,
+[data-theme="dark"] .faq-section {
+  background: #0F1424 !important;
+  color: #EEF1FA !important;
+}
+
+[data-theme="dark"] .category-art,
+[data-theme="dark"] .product-details-container,
+[data-theme="dark"] .product-gallery,
+[data-theme="dark"] .product-info-panel,
+[data-theme="dark"] .filter-bar,
+[data-theme="dark"] .cart-items,
+[data-theme="dark"] .cart-summary-card,
+[data-theme="dark"] .checkout-container,
+[data-theme="dark"] .bag-card,
+[data-theme="dark"] .bag-item,
+[data-theme="dark"] .upi-any-btn,
+[data-theme="dark"] .account-tabs,
+[data-theme="dark"] .order-history-card,
+[data-theme="dark"] .order-item-row,
+[data-theme="dark"] .order-status-pill,
+[data-theme="dark"] .review-form,
+[data-theme="dark"] .chatbot-input-row,
+[data-theme="dark"] .chatbot-quick-replies button,
+[data-theme="dark"] .quantity-selector,
+[data-theme="dark"] .qty-btn {
+  background: #171E36 !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}
+
+[data-theme="dark"] .account-tab,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .size-btn:hover,
+[data-theme="dark"] .qty-btn:hover,
+[data-theme="dark"] .upi-any-btn:hover {
+  background: #222B4A !important;
+  color: #EEF1FA !important;
+  border-color: #3A497A !important;
+}
+
+[data-theme="dark"] .size-btn.active,
+[data-theme="dark"] .account-tab.active {
+  background: var(--secondary-gradient) !important;
+  color: #FFFFFF !important;
+  border-color: var(--secondary-color) !important;
+}
+
+[data-theme="dark"] .product-price,
+[data-theme="dark"] .detail-price,
+[data-theme="dark"] .summary-row,
+[data-theme="dark"] .summary-total,
+[data-theme="dark"] .cart-item-title,
+[data-theme="dark"] .cart-item-price,
+[data-theme="dark"] .checkout-header h1,
+[data-theme="dark"] .form-section h2,
+[data-theme="dark"] .summary-card h2,
+[data-theme="dark"] .bag-item-price,
+[data-theme="dark"] .order-success-card h1,
+[data-theme="dark"] .customer-auth-card h1,
+[data-theme="dark"] .customer-auth-card label,
+[data-theme="dark"] .shop-header h1 {
+  color: #EEF1FA !important;
+}
+
+[data-theme="dark"] .product-original-price,
+[data-theme="dark"] .bag-item-meta,
+[data-theme="dark"] .bag-item-delivery,
+[data-theme="dark"] .save-later-btn,
+[data-theme="dark"] .customer-auth-card > p,
+[data-theme="dark"] .shop-header p,
+[data-theme="dark"] .empty-cart p,
+[data-theme="dark"] .empty-checkout p {
+  color: #B8C2E0 !important;
+}
