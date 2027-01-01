@@ -326,27 +326,100 @@ h3 {
 }
 
 [data-theme="dark"] .header,
+[data-theme="dark"] .nav-menu,
 [data-theme="dark"] .products-dropdown-menu,
+[data-theme="dark"] .mega-menu,
 [data-theme="dark"] .account-dropdown-menu,
 [data-theme="dark"] .footer,
 [data-theme="dark"] .product-card,
 [data-theme="dark"] .summary-card,
+[data-theme="dark"] .cart-summary,
 [data-theme="dark"] .form-section,
 [data-theme="dark"] .amz-payment-box,
+[data-theme="dark"] .payment-option,
+[data-theme="dark"] .upi-qr-box,
+[data-theme="dark"] .coupon-box,
 [data-theme="dark"] .feature-card,
+[data-theme="dark"] .why-store,
+[data-theme="dark"] .promotional-banner,
 [data-theme="dark"] .faq-item,
+[data-theme="dark"] .about-carousel-btn,
 [data-theme="dark"] .cart-item,
 [data-theme="dark"] .empty-cart,
 [data-theme="dark"] .empty-checkout,
+[data-theme="dark"] .order-success-card,
 [data-theme="dark"] .customer-auth-card,
-[data-theme="dark"] .chatbot-window {
+[data-theme="dark"] .customer-account-card,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .product-reviews,
+[data-theme="dark"] .review-card,
+[data-theme="dark"] .size-btn,
+[data-theme="dark"] .reel-nav,
+[data-theme="dark"] .reel-slide-chip,
+[data-theme="dark"] .not-found-card,
+[data-theme="dark"] .chatbot-window,
+[data-theme="dark"] .chatbot-messages,
+[data-theme="dark"] .bot-message {
   background: #171E36 !important;
-  color: #EEF1FA;
+  color: #EEF1FA !important;
   border-color: #2A355C !important;
 }
 
-[data-theme="dark"] .amz-payment-row.selected {
-  background: #222B4A;
+[data-theme="dark"] .search-bar,
+[data-theme="dark"] .cart-link,
+[data-theme="dark"] .account-link,
+[data-theme="dark"] .mega-top-links,
+[data-theme="dark"] .shipping-banner,
+[data-theme="dark"] .amz-payment-row.selected,
+[data-theme="dark"] .mega-column a:hover,
+[data-theme="dark"] .account-dropdown-menu a:hover {
+  background: #222B4A !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}
+
+[data-theme="dark"] .nav-link,
+[data-theme="dark"] .mega-column a,
+[data-theme="dark"] .mega-top-link,
+[data-theme="dark"] .account-dropdown-menu a,
+[data-theme="dark"] .search-btn,
+[data-theme="dark"] .cart-link,
+[data-theme="dark"] .account-link,
+[data-theme="dark"] .logo-text,
+[data-theme="dark"] .banner-content h2,
+[data-theme="dark"] .feature-card h3,
+[data-theme="dark"] .faq-question,
+[data-theme="dark"] .product-title,
+[data-theme="dark"] .bag-item-name,
+[data-theme="dark"] .amz-payment-title,
+[data-theme="dark"] .reel-chip-text,
+[data-theme="dark"] .reel-chip-arrow {
+  color: #EEF1FA !important;
+}
+
+[data-theme="dark"] .footer-section p,
+[data-theme="dark"] .footer-section a,
+[data-theme="dark"] .footer-bottom,
+[data-theme="dark"] .feature-card p,
+[data-theme="dark"] .banner-content p,
+[data-theme="dark"] .about-intro p,
+[data-theme="dark"] .faq-answer p,
+[data-theme="dark"] .amz-payment-hint,
+[data-theme="dark"] .amz-payment-sub,
+[data-theme="dark"] .checkout-progress,
+[data-theme="dark"] .checkout-progress button {
+  color: #B8C2E0 !important;
+}
+
+[data-theme="dark"] .category-card .category-copy,
+[data-theme="dark"] .category-card .category-name,
+[data-theme="dark"] .category-card .category-kicker,
+[data-theme="dark"] .category-card .category-shop,
+[data-theme="dark"] .hero-overlay,
+[data-theme="dark"] .hero-title,
+[data-theme="dark"] .hero-subtitle,
+[data-theme="dark"] .hero-eyebrow {
+  color: #FFFFFF !important;
 }
 
 [data-theme="dark"] input,

@@ -534,3 +534,26 @@
 [data-theme="dark"] .admin-login-card label {
   color: #EEF1FA;
 }
+
+[data-theme="dark"] .admin-table th,
+[data-theme="dark"] .admin-table td,
+[data-theme="dark"] .admin-panel-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .hero-card,
+[data-theme="dark"] .product-modal,
+[data-theme="dark"] .admin-search,
+[data-theme="dark"] .filter-select,
+[data-theme="dark"] .status-select,
+[data-theme="dark"] .quick-card button,
+[data-theme="dark"] .api-key-row,
+[data-theme="dark"] .api-key-empty,
+[data-theme="dark"] .api-key-copy {
+  background: #171E36 !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}
+
+[data-theme="dark"] .admin-table th {
+  background: #222B4A !important;
+  color: #B8C2E0 !important;
+}
