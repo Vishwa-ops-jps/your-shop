@@ -14,6 +14,9 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [size, setSize] = useState('');
   const [activeImage, setActiveImage] = useState(0);
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const [zoomScale, setZoomScale] = useState(false);
+  const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
   const [showNotification, setShowNotification] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -65,26 +68,135 @@ const ProductDetails = () => {
     .filter((src, i, arr) => src && arr.indexOf(src) === i);
   const currentImage = gallery[activeImage] || product.image;
 
+  const handleZoomMove = (e) => {
+    if (!zoomScale) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    setPanOrigin({ x, y });
+  };
+
   return (
     <div className="product-details-page">
       {showNotification && (
         <div className="notification">Added to cart!</div>
       )}
 
+      {zoomOpen && (
+        <div
+          className="zoom-lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${product.name} zoom view`}
+          onClick={() => { setZoomOpen(false); setZoomScale(false); }}
+        >
+          <div className="zoom-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <div className="zoom-lightbox-toolbar">
+              <span>{activeImage + 1} / {gallery.length}</span>
+              <div className="zoom-toolbar-actions">
+                <button
+                  type="button"
+                  className="zoom-tool-btn"
+                  onClick={() => setZoomScale((z) => !z)}
+                >
+                  {zoomScale ? '🔍 Zoom Out (1×)' : '🔍 Zoom In (2×)'}
+                </button>
+                <button
+                  type="button"
+                  className="zoom-close-btn"
+                  aria-label="Close zoom"
+                  onClick={() => { setZoomOpen(false); setZoomScale(false); }}
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`zoom-stage${zoomScale ? ' is-zoomed' : ''}`}
+              onClick={() => setZoomScale((z) => !z)}
+              onMouseMove={handleZoomMove}
+            >
+              {gallery.length > 1 && (
+                <button
+                  type="button"
+                  className="zoom-nav prev"
+                  aria-label="Previous image"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImage((prev) => (prev - 1 + gallery.length) % gallery.length);
+                  }}
+                >
+                  ‹
+                </button>
+              )}
+              <img
+                src={currentImage}
+                alt={`${product.name} zoomed`}
+                style={zoomScale ? { transformOrigin: `${panOrigin.x}% ${panOrigin.y}%`, transform: 'scale(2)' } : undefined}
+              />
+              {gallery.length > 1 && (
+                <button
+                  type="button"
+                  className="zoom-nav next"
+                  aria-label="Next image"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImage((prev) => (prev + 1) % gallery.length);
+                  }}
+                >
+                  ›
+                </button>
+              )}
+            </div>
+
+            {gallery.length > 1 && (
+              <div className="zoom-lightbox-thumbs">
+                {gallery.map((src, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    className={`product-thumb ${i === activeImage ? 'active' : ''}`}
+                    onClick={() => setActiveImage(i)}
+                  >
+                    <img src={src} alt={`${product.name} angle ${i + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       <div className="product-details-container">
         <div className="product-image-section">
-          <img
-            src={currentImage}
-            alt={product.name}
-            className="product-image-large"
-            onError={(e) => {
-              e.target.src =
-                'https://via.placeholder.com/400x400?text=Clothing';
+          <div
+            className="product-main-frame"
+            onClick={() => { setZoomOpen(true); setZoomScale(false); }}
+            role="button"
+            tabIndex={0}
+            aria-label="Click to zoom product image"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setZoomOpen(true);
+              }
             }}
-          />
-          {product.discount > 0 && (
-            <div className="discount-badge-large">{product.discount}% OFF</div>
-          )}
+          >
+            <img
+              src={currentImage}
+              alt={product.name}
+              className="product-image-large"
+              onError={(e) => {
+                e.target.src =
+                  'https://via.placeholder.com/400x400?text=Clothing';
+              }}
+            />
+            <span className="zoom-hint-pill">🔍 Click to zoom</span>
+            {product.discount > 0 && (
+              <div className="discount-badge-large">{product.discount}% OFF</div>
+            )}
+          </div>
           {gallery.length > 1 && (
             <div className="product-thumbs">
               {gallery.map((src, i) => (

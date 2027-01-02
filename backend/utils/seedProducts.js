@@ -15,7 +15,12 @@ const products = [
     "color": "Ivory",
     "inStock": true,
     "description": "Breathable handloom cotton kurta with Mandarin collar.",
-    "image": "/images/product1.jpg"
+    "image": "/images/product1.jpg",
+    "images": [
+      "/images/cat-kurtas.jpg",
+      "/images/cat-men.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 2,
@@ -29,7 +34,12 @@ const products = [
     "color": "Sky Blue",
     "inStock": true,
     "description": "Crisp pure-linen button-down shirt for effortless everyday wear.",
-    "image": "/images/product2.jpg"
+    "image": "/images/product2.jpg",
+    "images": [
+      "/images/product18.jpg",
+      "/images/product19.jpg",
+      "/images/product16.jpg"
+    ]
   },
   {
     "id": 5,
@@ -43,7 +53,12 @@ const products = [
     "color": "Blush Pink",
     "inStock": true,
     "description": "Pastel flared festive frock with delicate gold trim.",
-    "image": "/images/product5.jpg"
+    "image": "/images/product5.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/slide2.jpg",
+      "/images/banner.jpg"
+    ]
   },
   {
     "id": 6,
@@ -57,7 +72,12 @@ const products = [
     "color": "Indigo",
     "inStock": true,
     "description": "Classic slim-fit indigo stretch denim jeans.",
-    "image": "/images/product6.jpg"
+    "image": "/images/product6.jpg",
+    "images": [
+      "/images/product17.jpg",
+      "/images/slide1.jpg",
+      "/images/product9.jpg"
+    ]
   },
   {
     "id": 8,
@@ -71,7 +91,12 @@ const products = [
     "color": "Sage Ivory",
     "inStock": true,
     "description": "Comfortable festive cotton kurta and pajama set for kids.",
-    "image": "/images/product8.jpg"
+    "image": "/images/product8.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/product5.jpg",
+      "/images/cat-kurtas.jpg"
+    ]
   },
   {
     "id": 9,
@@ -85,7 +110,12 @@ const products = [
     "color": "Khaki",
     "inStock": true,
     "description": "Tailored cotton twill chino trousers with a clean slim fit.",
-    "image": "/images/product9.jpg"
+    "image": "/images/product9.jpg",
+    "images": [
+      "/images/product11.jpg",
+      "/images/product17.jpg",
+      "/images/slide3.jpg"
+    ]
   },
   {
     "id": 11,
@@ -99,7 +129,12 @@ const products = [
     "color": "Olive",
     "inStock": true,
     "description": "Relaxed-fit cotton cargo pants with utility pockets.",
-    "image": "/images/product11.jpg"
+    "image": "/images/product11.jpg",
+    "images": [
+      "/images/product9.jpg",
+      "/images/product17.jpg",
+      "/images/slide3.jpg"
+    ]
   },
   {
     "id": 12,
@@ -113,7 +148,12 @@ const products = [
     "color": "Navy",
     "inStock": true,
     "description": "Soft cotton drawstring jogger pants for everyday comfort.",
-    "image": "/images/product12.jpg"
+    "image": "/images/product12.jpg",
+    "images": [
+      "/images/product9.jpg",
+      "/images/product11.jpg",
+      "/images/product17.jpg"
+    ]
   },
   {
     "id": 13,
@@ -127,7 +167,12 @@ const products = [
     "color": "Sage",
     "inStock": true,
     "description": "Breathable combed-cotton crew neck t-shirt in sage green.",
-    "image": "/images/product13.jpg"
+    "image": "/images/product13.jpg",
+    "images": [
+      "/images/product20.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 14,
@@ -141,7 +186,12 @@ const products = [
     "color": "White",
     "inStock": true,
     "description": "Soft combed-cotton V-neck everyday t-shirt.",
-    "image": "/images/product20.jpg"
+    "image": "/images/product20.jpg",
+    "images": [
+      "/images/product13.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 15,
@@ -155,7 +205,12 @@ const products = [
     "color": "White",
     "inStock": true,
     "description": "Crisp tailored cotton poplin button-down dress shirt.",
-    "image": "/images/product18.jpg"
+    "image": "/images/product18.jpg",
+    "images": [
+      "/images/product2.jpg",
+      "/images/product19.jpg",
+      "/images/product16.jpg"
+    ]
   },
   {
     "id": 16,
@@ -169,7 +224,12 @@ const products = [
     "color": "Plaid",
     "inStock": true,
     "description": "Brushed cotton checked flannel button-down shirt.",
-    "image": "/images/product16.jpg"
+    "image": "/images/product16.jpg",
+    "images": [
+      "/images/product2.jpg",
+      "/images/product18.jpg",
+      "/images/product19.jpg"
+    ]
   },
   {
     "id": 17,
@@ -183,7 +243,12 @@ const products = [
     "color": "Beige",
     "inStock": true,
     "description": "Classic Oxford weave button-down shirt for work and weekend.",
-    "image": "/images/product19.jpg"
+    "image": "/images/product19.jpg",
+    "images": [
+      "/images/product2.jpg",
+      "/images/product18.jpg",
+      "/images/product16.jpg"
+    ]
   },
   {
     "id": 18,
@@ -197,7 +262,12 @@ const products = [
     "color": "Olive",
     "inStock": true,
     "description": "Soft slub-cotton 3-button Henley t-shirt.",
-    "image": "/images/product13.jpg"
+    "image": "/images/product13.jpg",
+    "images": [
+      "/images/product20.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 19,
@@ -211,7 +281,12 @@ const products = [
     "color": "Navy",
     "inStock": true,
     "description": "Pique-knit collared polo t-shirt with ribbed cuffs.",
-    "image": "/images/product20.jpg"
+    "image": "/images/product20.jpg",
+    "images": [
+      "/images/product13.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 20,
@@ -225,7 +300,12 @@ const products = [
     "color": "Cream",
     "inStock": true,
     "description": "Lustrous silk-blend straight kurta tailored for celebrations.",
-    "image": "/images/cat-kurtas.jpg"
+    "image": "/images/cat-kurtas.jpg",
+    "images": [
+      "/images/product1.jpg",
+      "/images/cat-men.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 21,
@@ -239,7 +319,12 @@ const products = [
     "color": "Sand",
     "inStock": true,
     "description": "Lightweight linen-cotton kurta with rolled cuffs.",
-    "image": "/images/product1.jpg"
+    "image": "/images/product1.jpg",
+    "images": [
+      "/images/cat-kurtas.jpg",
+      "/images/cat-men.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 22,
@@ -253,7 +338,12 @@ const products = [
     "color": "Charcoal",
     "inStock": true,
     "description": "Tailored pathani kurta with subtle tonal placket embroidery.",
-    "image": "/images/cat-kurtas.jpg"
+    "image": "/images/cat-kurtas.jpg",
+    "images": [
+      "/images/product1.jpg",
+      "/images/cat-men.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 23,
@@ -267,7 +357,12 @@ const products = [
     "color": "Black",
     "inStock": true,
     "description": "Clean black tapered-fit denim jeans with comfort stretch.",
-    "image": "/images/product17.jpg"
+    "image": "/images/product17.jpg",
+    "images": [
+      "/images/product6.jpg",
+      "/images/slide1.jpg",
+      "/images/product9.jpg"
+    ]
   },
   {
     "id": 24,
@@ -281,7 +376,12 @@ const products = [
     "color": "Light Blue",
     "inStock": true,
     "description": "Mid-rise vintage-wash straight-leg cotton denim.",
-    "image": "/images/product6.jpg"
+    "image": "/images/product6.jpg",
+    "images": [
+      "/images/product17.jpg",
+      "/images/slide1.jpg",
+      "/images/product9.jpg"
+    ]
   },
   {
     "id": 25,
@@ -295,7 +395,12 @@ const products = [
     "color": "Dark Indigo",
     "inStock": true,
     "description": "Structured dark-indigo denim jeans for a crisp silhouette.",
-    "image": "/images/product17.jpg"
+    "image": "/images/product17.jpg",
+    "images": [
+      "/images/product6.jpg",
+      "/images/slide1.jpg",
+      "/images/product9.jpg"
+    ]
   },
   {
     "id": 26,
@@ -309,7 +414,12 @@ const products = [
     "color": "Stone",
     "inStock": true,
     "description": "Relaxed pleated linen-blend trousers for warm-weather tailoring.",
-    "image": "/images/product9.jpg"
+    "image": "/images/product9.jpg",
+    "images": [
+      "/images/product11.jpg",
+      "/images/product17.jpg",
+      "/images/slide3.jpg"
+    ]
   },
   {
     "id": 27,
@@ -323,7 +433,12 @@ const products = [
     "color": "Khaki",
     "inStock": true,
     "description": "Easy-wear cotton twill drawstring pants with side pockets.",
-    "image": "/images/product11.jpg"
+    "image": "/images/product11.jpg",
+    "images": [
+      "/images/product9.jpg",
+      "/images/product17.jpg",
+      "/images/slide3.jpg"
+    ]
   },
   {
     "id": 44,
@@ -337,7 +452,12 @@ const products = [
     "color": "Blush",
     "inStock": true,
     "description": "Soft breathable floral-print cotton frock with back tie.",
-    "image": "/images/product5.jpg"
+    "image": "/images/product5.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/slide2.jpg",
+      "/images/banner.jpg"
+    ]
   },
   {
     "id": 45,
@@ -351,7 +471,12 @@ const products = [
     "color": "Peach",
     "inStock": true,
     "description": "Layered tulle party frock with soft cotton lining.",
-    "image": "/images/product5.jpg"
+    "image": "/images/product5.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/slide2.jpg",
+      "/images/banner.jpg"
+    ]
   },
   {
     "id": 46,
@@ -365,7 +490,12 @@ const products = [
     "color": "Indigo",
     "inStock": true,
     "description": "Playful soft-washed denim pinafore dress with front pocket.",
-    "image": "/images/product6.jpg"
+    "image": "/images/product6.jpg",
+    "images": [
+      "/images/product5.jpg",
+      "/images/cat-kids.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 47,
@@ -379,7 +509,12 @@ const products = [
     "color": "Sage",
     "inStock": true,
     "description": "Matching combed-cotton t-shirt and drawstring shorts set.",
-    "image": "/images/cat-kids.jpg"
+    "image": "/images/cat-kids.jpg",
+    "images": [
+      "/images/product8.jpg",
+      "/images/product12.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 48,
@@ -393,7 +528,12 @@ const products = [
     "color": "Blue",
     "inStock": true,
     "description": "Soft denim dungaree paired with a striped cotton tee.",
-    "image": "/images/product6.jpg"
+    "image": "/images/product6.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/product8.jpg",
+      "/images/product12.jpg"
+    ]
   },
   {
     "id": 49,
@@ -407,7 +547,12 @@ const products = [
     "color": "Ivory",
     "inStock": true,
     "description": "Summer-ready linen-cotton shirt and shorts co-ord.",
-    "image": "/images/cat-kids.jpg"
+    "image": "/images/cat-kids.jpg",
+    "images": [
+      "/images/product8.jpg",
+      "/images/product12.jpg",
+      "/images/slide2.jpg"
+    ]
   },
   {
     "id": 50,
@@ -421,7 +566,12 @@ const products = [
     "color": "White",
     "inStock": true,
     "description": "Warm fleece-lined hoodie and jogger co-ord set.",
-    "image": "/images/product14.jpg"
+    "image": "/images/product14.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/product8.jpg",
+      "/images/product12.jpg"
+    ]
   },
   {
     "id": 51,
@@ -435,7 +585,12 @@ const products = [
     "color": "Sage",
     "inStock": true,
     "description": "Ultra-soft organic cotton crew tee for everyday play.",
-    "image": "/images/product13.jpg"
+    "image": "/images/product13.jpg",
+    "images": [
+      "/images/product20.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 52,
@@ -449,7 +604,12 @@ const products = [
     "color": "Navy",
     "inStock": true,
     "description": "Classic collared striped cotton polo t-shirt.",
-    "image": "/images/product20.jpg"
+    "image": "/images/product20.jpg",
+    "images": [
+      "/images/product13.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 53,
@@ -463,7 +623,12 @@ const products = [
     "color": "Sky Blue",
     "inStock": true,
     "description": "Tagless soft-jersey crew neck t-shirt.",
-    "image": "/images/product13.jpg"
+    "image": "/images/product13.jpg",
+    "images": [
+      "/images/product20.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 54,
@@ -477,7 +642,12 @@ const products = [
     "color": "Cream",
     "inStock": true,
     "description": "Sporty raglan-sleeve cotton t-shirt.",
-    "image": "/images/product20.jpg"
+    "image": "/images/product20.jpg",
+    "images": [
+      "/images/product13.jpg",
+      "/images/slide1.jpg",
+      "/images/cat-shirts.jpg"
+    ]
   },
   {
     "id": 55,
@@ -491,7 +661,12 @@ const products = [
     "color": "Ivory Sage",
     "inStock": true,
     "description": "Festive brocade kurta with comfortable cotton pajama.",
-    "image": "/images/product8.jpg"
+    "image": "/images/product8.jpg",
+    "images": [
+      "/images/cat-kids.jpg",
+      "/images/product5.jpg",
+      "/images/cat-kurtas.jpg"
+    ]
   },
   {
     "id": 56,
@@ -505,7 +680,12 @@ const products = [
     "color": "Pink Gold",
     "inStock": true,
     "description": "Lightweight festive lehenga choli with soft cotton lining.",
-    "image": "/images/product5.jpg"
+    "image": "/images/product5.jpg",
+    "images": [
+      "/images/product8.jpg",
+      "/images/cat-kids.jpg",
+      "/images/cat-kurtas.jpg"
+    ]
   },
   {
     "id": 57,
@@ -519,7 +699,12 @@ const products = [
     "color": "Cream",
     "inStock": true,
     "description": "Traditional handloom cotton kurta with easy-wear dhoti.",
-    "image": "/images/cat-kids.jpg"
+    "image": "/images/cat-kids.jpg",
+    "images": [
+      "/images/product8.jpg",
+      "/images/product5.jpg",
+      "/images/cat-kurtas.jpg"
+    ]
   },
   {
     "id": 58,
@@ -533,7 +718,12 @@ const products = [
     "color": "Khaki",
     "inStock": true,
     "description": "Pull-on cotton twill chinos with adjustable waistband.",
-    "image": "/images/product9.jpg"
+    "image": "/images/product9.jpg",
+    "images": [
+      "/images/product11.jpg",
+      "/images/product17.jpg",
+      "/images/slide3.jpg"
+    ]
   },
   {
     "id": 59,
@@ -547,7 +737,12 @@ const products = [
     "color": "Indigo",
     "inStock": true,
     "description": "Flexible knit-denim joggers for active kids.",
-    "image": "/images/product17.jpg"
+    "image": "/images/product17.jpg",
+    "images": [
+      "/images/product9.jpg",
+      "/images/product11.jpg",
+      "/images/slide3.jpg"
+    ]
   },
   {
     "id": 60,
@@ -561,7 +756,12 @@ const products = [
     "color": "Olive",
     "inStock": true,
     "description": "Durable cotton cargo pants with cuffed ankles.",
-    "image": "/images/product11.jpg"
+    "image": "/images/product11.jpg",
+    "images": [
+      "/images/product9.jpg",
+      "/images/product17.jpg",
+      "/images/slide3.jpg"
+    ]
   }
 ];
 
