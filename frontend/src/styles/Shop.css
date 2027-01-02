@@ -41,3 +41,34 @@
     font-size: 0.95rem;
   }
 }
+
+.shop-chips-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.shop-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.shop-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color, #fff);
+  color: var(--text-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.shop-chip:hover {
+  border-color: var(--secondary-color);
+}
+.shop-chip.active {
+  background: var(--secondary-gradient);
+  color: #fff;
+  border-color: var(--secondary-color);
+}

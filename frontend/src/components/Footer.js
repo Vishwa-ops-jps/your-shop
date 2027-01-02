@@ -33,6 +33,12 @@ const Footer = () => {
               <a href="/">Returns</a>
             </li>
             <li>
+              <Link to="/track-order">Track Order</Link>
+            </li>
+            <li>
+              <Link to="/wishlist">Wishlist</Link>
+            </li>
+            <li>
               <Link to="/#faq">FAQ</Link>
             </li>
           </ul>

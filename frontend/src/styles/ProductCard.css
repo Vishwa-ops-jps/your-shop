@@ -193,3 +193,58 @@
     font-size: 0.9rem;
   }
 }
+
+/* Wishlist Heart & Quick-Add Size Pills */
+.wishlist-heart-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1F2A56;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, color 0.2s ease;
+}
+.wishlist-heart-btn:hover {
+  transform: scale(1.1);
+}
+.wishlist-heart-btn.active {
+  background: #A8324A;
+  border-color: #A8324A;
+  color: #FFFFFF;
+}
+
+.card-quick-size {
+  display: flex;
+  gap: 6px;
+  padding: 0 1rem 0.65rem;
+}
+.card-size-pill {
+  flex: 1;
+  padding: 5px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--surface-color, #fff);
+  color: var(--text-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.card-size-pill:hover {
+  border-color: var(--secondary-color);
+}
+.card-size-pill.active {
+  background: var(--text-color);
+  color: var(--surface-color, #fff);
+  border-color: var(--text-color);
+}

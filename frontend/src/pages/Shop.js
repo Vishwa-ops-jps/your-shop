@@ -6,10 +6,17 @@ import productService from '../services/productService';
 import '../styles/Shop.css';
 
 const clothingCategories = ['men', 'kids'];
+const SUBCATEGORIES = ['All', 'Shirts', 'T-Shirts', 'Kurtas', 'Jeans', 'Pants', 'Frocks', 'Sets', 'Ethnic'];
+const PRICE_RANGES = [
+  { id: 'all', label: 'All Prices' },
+  { id: 'under-1000', label: 'Under ₹1,000' },
+  { id: '1000-1500', label: '₹1,000 – ₹1,500' },
+  { id: 'over-1500', label: 'Over ₹1,500' },
+];
 
 const Shop = () => {
   const { category: routeCategory } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const queryCategory = searchParams.get('category');
   const queryMaterial = searchParams.get('material') || '';
   const querySort = searchParams.get('sort') || 'featured';
@@ -19,6 +26,8 @@ const Shop = () => {
   const [products, setProducts] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedMaterial, setSelectedMaterial] = useState(queryMaterial);
+  const [priceRange, setPriceRange] = useState('all');
   const [selectedSort, setSelectedSort] = useState(querySort);
   const [loading, setLoading] = useState(true);
 
@@ -27,6 +36,10 @@ const Shop = () => {
     const activeCat = routeCategory || queryCategory || '';
     setSelectedCategory(activeCat);
   }, [routeCategory, queryCategory]);
+
+  useEffect(() => {
+    setSelectedMaterial(queryMaterial);
+  }, [queryMaterial]);
 
   useEffect(() => {
     setSelectedSort(querySort);
@@ -80,12 +93,20 @@ const Shop = () => {
       });
     }
 
-    if (queryMaterial) {
-      const matLower = queryMaterial.toLowerCase().trim();
+    if (selectedMaterial && selectedMaterial !== 'All') {
+      const matLower = selectedMaterial.toLowerCase().trim();
       sorted = sorted.filter(
         (p) =>
           p.material && p.material.toLowerCase().trim() === matLower
       );
+    }
+
+    if (priceRange === 'under-1000') {
+      sorted = sorted.filter((p) => Number(p.price) < 1000);
+    } else if (priceRange === '1000-1500') {
+      sorted = sorted.filter((p) => Number(p.price) >= 1000 && Number(p.price) <= 1500);
+    } else if (priceRange === 'over-1500') {
+      sorted = sorted.filter((p) => Number(p.price) > 1500);
     }
 
     switch (selectedSort) {
@@ -104,7 +125,24 @@ const Shop = () => {
     }
 
     setFilteredProducts(sorted);
-  }, [products, selectedCategory, queryMaterial, selectedSort]);
+  }, [products, selectedCategory, selectedMaterial, priceRange, selectedSort]);
+
+  const handleCategoryChip = (cat) => {
+    setSelectedCategory(cat);
+    const next = new URLSearchParams(searchParams);
+    if (cat) next.set('category', cat);
+    else next.delete('category');
+    setSearchParams(next);
+  };
+
+  const handleMaterialChip = (mat) => {
+    const nextVal = mat === 'All' ? '' : mat;
+    setSelectedMaterial(nextVal);
+    const next = new URLSearchParams(searchParams);
+    if (nextVal) next.set('material', nextVal);
+    else next.delete('material');
+    setSearchParams(next);
+  };
 
   const pageTitle = useMemo(() => {
     if (selectedCategory && queryMaterial) {
@@ -121,6 +159,50 @@ const Shop = () => {
       <div className="shop-header">
         <h1>{pageTitle}</h1>
         <p>Discover our exquisite collection celebrating your elegance</p>
+      </div>
+
+      <div className="shop-chips-bar">
+        <div className="shop-chip-group" role="group" aria-label="Category filter">
+          {['', 'Men', 'Kids'].map((cat) => (
+            <button
+              key={cat || 'all'}
+              type="button"
+              className={`shop-chip${selectedCategory.toLowerCase() === cat.toLowerCase() ? ' active' : ''}`}
+              onClick={() => handleCategoryChip(cat)}
+            >
+              {cat || 'All'}
+            </button>
+          ))}
+        </div>
+
+        <div className="shop-chip-group" role="group" aria-label="Clothing type filter">
+          {SUBCATEGORIES.map((mat) => {
+            const active = (mat === 'All' && !selectedMaterial) || selectedMaterial.toLowerCase() === mat.toLowerCase();
+            return (
+              <button
+                key={mat}
+                type="button"
+                className={`shop-chip${active ? ' active' : ''}`}
+                onClick={() => handleMaterialChip(mat)}
+              >
+                {mat}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="shop-chip-group" role="group" aria-label="Price filter">
+          {PRICE_RANGES.map((pr) => (
+            <button
+              key={pr.id}
+              type="button"
+              className={`shop-chip${priceRange === pr.id ? ' active' : ''}`}
+              onClick={() => setPriceRange(pr.id)}
+            >
+              {pr.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <FilterBar

@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { WishlistProvider } from './context/WishlistContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -15,6 +16,8 @@ import CustomerLogin from './pages/CustomerLogin';
 import CustomerSignup from './pages/CustomerSignup';
 import CustomerForgotPassword from './pages/CustomerForgotPassword';
 import CustomerAccount from './pages/CustomerAccount';
+import Wishlist from './pages/Wishlist';
+import TrackOrder from './pages/TrackOrder';
 import NotFound from './pages/NotFound';
 import AdminLogin from './admin/pages/AdminLogin';
 import AdminLayout from './admin/layout/AdminLayout';
@@ -79,6 +82,8 @@ function AppLayout() {
           <Route path="/signup" element={<CustomerSignup />} />
           <Route path="/forgot-password" element={<CustomerForgotPassword />} />
           <Route path="/account" element={<CustomerAccount />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/track-order" element={<TrackOrder />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
@@ -90,11 +95,13 @@ function AppLayout() {
 function App() {
   return (
     <ThemeProvider>
-      <CartProvider>
-        <Router>
-          <AppLayout />
-        </Router>
-      </CartProvider>
+      <WishlistProvider>
+        <CartProvider>
+          <Router>
+            <AppLayout />
+          </Router>
+        </CartProvider>
+      </WishlistProvider>
     </ThemeProvider>
   );
 }

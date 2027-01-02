@@ -17,6 +17,7 @@ const ProductDetails = () => {
   const [zoomOpen, setZoomOpen] = useState(false);
   const [zoomScale, setZoomScale] = useState(false);
   const [panOrigin, setPanOrigin] = useState({ x: 50, y: 50 });
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -224,11 +225,54 @@ const ProductDetails = () => {
             </div>
           )}
 
-          <div className="size-row" role="group" aria-label="Size">
-            {['S', 'M', 'L', 'XL'].map((s) => (
-              <button type="button" key={s} aria-pressed={size === s} onClick={() => setSize(s)}>{s}</button>
-            ))}
+          <div className="size-header-row">
+            <div className="size-row" role="group" aria-label="Size">
+              {['S', 'M', 'L', 'XL'].map((s) => (
+                <button type="button" key={s} aria-pressed={size === s} onClick={() => setSize(s)}>{s}</button>
+              ))}
+            </div>
+            <button type="button" className="size-guide-btn" onClick={() => setSizeGuideOpen(true)}>
+              📏 Size Guide
+            </button>
           </div>
+
+          {sizeGuideOpen && (
+            <div className="zoom-lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Size guide" onClick={() => setSizeGuideOpen(false)}>
+              <div className="size-guide-modal" onClick={(e) => e.stopPropagation()}>
+                <div className="zoom-lightbox-toolbar">
+                  <span>Size Guide ({product.category || 'Men & Kids'})</span>
+                  <button type="button" className="zoom-close-btn" onClick={() => setSizeGuideOpen(false)} aria-label="Close size guide">✕</button>
+                </div>
+                <table className="size-guide-table">
+                  <thead>
+                    <tr>
+                      <th>Size</th>
+                      <th>{product.category === 'Kids' ? 'Age' : 'Chest (in)'}</th>
+                      <th>Waist (in)</th>
+                      <th>Length (in)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {product.category === 'Kids' ? (
+                      <>
+                        <tr><td>S</td><td>4–5 yrs</td><td>22</td><td>18</td></tr>
+                        <tr><td>M</td><td>6–7 yrs</td><td>24</td><td>20</td></tr>
+                        <tr><td>L</td><td>8–9 yrs</td><td>26</td><td>22</td></tr>
+                        <tr><td>XL</td><td>10–12 yrs</td><td>28</td><td>24</td></tr>
+                      </>
+                    ) : (
+                      <>
+                        <tr><td>S</td><td>38</td><td>30</td><td>27</td></tr>
+                        <tr><td>M</td><td>40</td><td>32</td><td>28</td></tr>
+                        <tr><td>L</td><td>42</td><td>34</td><td>29</td></tr>
+                        <tr><td>XL</td><td>44</td><td>36</td><td>30</td></tr>
+                      </>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           <div className="product-pricing-details">
             <span className="price-large">₹{product.price}</span>

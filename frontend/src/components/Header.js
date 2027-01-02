@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
+import { useWishlist } from '../context/WishlistContext';
 import customerAuthService from '../services/customerAuthService';
 import ChatBot from './ChatBot';
 import BrandLogo from './BrandLogo';
@@ -17,6 +18,7 @@ const Header = () => {
   const location = useLocation();
   const { getCartItemCount } = useCart();
   const { isDark, toggleTheme } = useTheme();
+  const { wishlistCount } = useWishlist();
   // Re-evaluated on every render (Header re-renders on route change via
   // useLocation below), so this reflects the latest login/logout state.
   const loggedInCustomer = customerAuthService.isAuthenticated() ? customerAuthService.getCustomer() : null;
@@ -131,6 +133,7 @@ const Header = () => {
           </div>
 
           <button type="button" className="nav-link nav-btn-link" onClick={() => scrollToSection('contact-us')}>CONTACT US</button>
+          <Link to="/track-order" className="nav-link" onClick={closeMenus}>TRACK ORDER</Link>
         </nav>
 
         <div className="header-actions">
@@ -152,6 +155,19 @@ const Header = () => {
               </svg>
             )}
           </button>
+
+          <Link
+            to="/wishlist"
+            className="cart-link"
+            aria-label={`Wishlist (${wishlistCount})`}
+            title="Wishlist"
+            onClick={closeMenus}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            {wishlistCount > 0 && <span className="cart-badge">{wishlistCount}</span>}
+          </Link>
 
           <form className="search-bar" onSubmit={handleSearch}>
             <input type="text" placeholder="SEARCH" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="search-input" />

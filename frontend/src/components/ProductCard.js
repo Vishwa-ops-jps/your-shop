@@ -1,20 +1,43 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 import '../styles/ProductCard.css';
 
+const SIZES = ['S', 'M', 'L', 'XL'];
+
 const ProductCard = ({ product }) => {
-  const navigate = useNavigate();
+  const { addToCart } = useCart();
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const [selectedSize, setSelectedSize] = useState('M');
   const [showNotification, setShowNotification] = useState(false);
+
+  const wishlisted = isWishlisted(product.id);
 
   const handleAddToCart = (e) => {
     e.preventDefault();
-    navigate(`/product/${product.id}`); // size is chosen on the product page
+    if (!product.inStock) return;
+    addToCart({
+      ...product,
+      id: `${product.id}-${selectedSize}`,
+      productId: product.id,
+      name: `${product.name} (${selectedSize})`,
+      quantity: 1,
+    });
+    setShowNotification(true);
+    setTimeout(() => setShowNotification(false), 1800);
+  };
+
+  const handleToggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWishlist(product);
   };
 
   return (
     <div className="product-card">
       {showNotification && (
-        <div className="notification">Added to cart!</div>
+        <div className="notification">Added ({selectedSize}) to bag!</div>
       )}
 
       <Link to={`/product/${product.id}`} className="product-link">
@@ -28,6 +51,15 @@ const ProductCard = ({ product }) => {
                 'https://via.placeholder.com/300x300?text=Clothing';
             }}
           />
+          <button
+            type="button"
+            className={`wishlist-heart-btn${wishlisted ? ' active' : ''}`}
+            onClick={handleToggleWishlist}
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+            title={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+          >
+            {wishlisted ? '♥' : '♡'}
+          </button>
           {product.discount > 0 && (
             <div className="discount-badge">{product.discount}% OFF</div>
           )}
@@ -35,7 +67,7 @@ const ProductCard = ({ product }) => {
 
         <div className="product-info">
           <h3 className="product-name">{product.name}</h3>
-          <p className="product-category">{product.category}</p>
+          <p className="product-category">{product.category}{product.material ? ` · ${product.material}` : ''}</p>
 
           {Number(product.rating) > 0 && (
             <div className="product-rating">
@@ -53,12 +85,26 @@ const ProductCard = ({ product }) => {
         </div>
       </Link>
 
+      <div className="card-quick-size" role="group" aria-label="Quick select size">
+        {SIZES.map((sz) => (
+          <button
+            key={sz}
+            type="button"
+            className={`card-size-pill${selectedSize === sz ? ' active' : ''}`}
+            onClick={() => setSelectedSize(sz)}
+          >
+            {sz}
+          </button>
+        ))}
+      </div>
+
       <button
+        type="button"
         className="add-to-cart-btn"
         onClick={handleAddToCart}
         disabled={!product.inStock}
       >
-        {product.inStock ? 'Choose size' : 'Out of Stock'}
+        {product.inStock ? `Add to Bag (${selectedSize})` : 'Out of Stock'}
       </button>
     </div>
   );
