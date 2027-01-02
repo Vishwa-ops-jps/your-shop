@@ -133,42 +133,16 @@ const Header = () => {
           </div>
 
           <button type="button" className="nav-link nav-btn-link" onClick={() => scrollToSection('contact-us')}>CONTACT US</button>
-          <Link to="/track-order" className="nav-link" onClick={closeMenus}>TRACK ORDER</Link>
+          <div className="nav-mobile-extras">
+            <Link to="/track-order" className="nav-link" onClick={closeMenus}>TRACK ORDER</Link>
+            <Link to="/wishlist" className="nav-link" onClick={closeMenus}>WISHLIST ({wishlistCount})</Link>
+            <button type="button" className="nav-link nav-btn-link" onClick={() => { toggleTheme(); closeMenus(); }}>
+              {isDark ? '☀️ LIGHT MODE' : '🌙 DARK MODE'}
+            </button>
+          </div>
         </nav>
 
         <div className="header-actions">
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {isDark ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
-          </button>
-
-          <Link
-            to="/wishlist"
-            className="cart-link"
-            aria-label={`Wishlist (${wishlistCount})`}
-            title="Wishlist"
-            onClick={closeMenus}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
-            {wishlistCount > 0 && <span className="cart-badge">{wishlistCount}</span>}
-          </Link>
-
           <form className="search-bar" onSubmit={handleSearch}>
             <input type="text" placeholder="SEARCH" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="search-input" />
             <button type="submit" className="search-btn" aria-label="Search">
@@ -242,7 +216,11 @@ const Header = () => {
 
         <ChatBot />
 
-        <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen((open) => !open)} aria-label="Toggle Menu">☰</button>
+        <button className="mobile-menu-btn always-menu-btn" onClick={() => setMobileMenuOpen((open) => !open)} aria-label="Toggle Menu" aria-expanded={mobileMenuOpen}>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </header>
   );

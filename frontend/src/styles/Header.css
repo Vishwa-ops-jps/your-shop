@@ -438,3 +438,75 @@
 }
 
 .logo-text{font:700 1.5rem 'Syne',sans-serif;color:#1F2A56}
+
+/* 3-Line Menu Drawer on Desktop & Mobile — prevents header clashing */
+.always-menu-btn {
+  display: inline-flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color, #fff);
+  margin-left: 8px;
+}
+.always-menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-color);
+  border-radius: 2px;
+}
+
+.nav-mobile-extras {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 901px) {
+  .nav-mobile-extras { display: none; }
+  .nav-menu.active .nav-mobile-extras { display: flex; }
+  .nav-menu.active {
+    position: absolute;
+    top: 100%;
+    right: 24px;
+    left: auto;
+    width: 260px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 18px;
+    background: var(--surface-color, #fff);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    z-index: 60;
+  }
+  .nav-menu.active > .nav-link,
+  .nav-menu.active > .nav-item-dropdown,
+  .nav-menu.active .nav-mobile-extras .nav-link {
+    width: 100%;
+    padding: 11px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .nav-menu.active > .nav-link:nth-child(-n+5),
+  .nav-menu.active > .nav-item-dropdown {
+    display: none;
+  }
+}
+
+.cart-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-theme="dark"] .search-btn,
+[data-theme="dark"] .always-menu-btn {
+  background: #222B4A !important;
+  color: #EEF1FA !important;
+  border-color: #2A355C !important;
+}
